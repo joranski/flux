@@ -2,6 +2,21 @@
 
 Filament-free [Flux UI](https://fluxui.dev) Blade building blocks for Livewire apps.
 
+## Package dependencies
+
+This package does not require any other `joranski/*` package. It needs Laravel, Livewire 4, and Flux 2 (free + Pro).
+
+| Relationship | Package | Composer | What happens |
+| --- | --- | --- | --- |
+| None | `joranski/laravel-addressing` | none | Address fields use `livewire/flux` directly. They do not import this package. |
+| Host | swm-app | host `require` `^0.4` | Explorers use `<x-joranski-flux::clip>`. Forms use the tags input and barcode input. |
+
+## Source and release
+
+The working checkout is `/home/joranski/packages/flux`. GitHub is [joranski/flux](https://github.com/joranski/flux). Host apps install a tag (`v0.4.1` today), not this working tree.
+
+Edit here, run `composer test`, commit, tag, and push the tag. Then in the host: `composer update joranski/flux`. Do not edit `vendor/joranski/flux`.
+
 The package ships anonymous Blade components under the `joranski-flux` namespace. It depends only on
 Laravel, Livewire and Flux — no Filament classes, Blade components, view namespaces or Composer
 requirements (enforced by `tests/ArchitectureTest.php`).
